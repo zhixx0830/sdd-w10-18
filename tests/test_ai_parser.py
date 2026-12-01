@@ -23,6 +23,12 @@ def test_parse_reply_fields(reply, user_text, field, expected):
 
 
 # ---------------- 第一輪：請從這裡開始加 ----------------
-
+def test_parse_claim_reply_takes_item_id_from_user_text():
+    """案例 1：認領流程，編號要從使用者原話抓。"""
+    result = ai_parser.parse_reply("認領|未知|未知", "我要認領 2 號")
+    assert result["action"] == "認領"
+    assert result["category"] == "未知"
+    assert result["location"] == "未知"
+    assert result["item_id"] == 2
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
