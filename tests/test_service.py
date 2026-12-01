@@ -4,7 +4,7 @@
 提示：service 的每個函式都回傳 {"ok": ..., "message": ..., "data": ...}，大多只要檢查 ["ok"]。
 """
 import pytest
-
+import repository as repo
 import service
 
 
@@ -22,6 +22,19 @@ def test_claim(sample_db, item_id, claimer, expected_ok):
 
 
 # ---------------- 第一輪：請從這裡開始加 ----------------
+def test_report_found_creates_pending_item(db):
+    res = service.report_found(db, "雨傘", "圖書館", "黑色折疊傘")
+    assert res["ok"] is True
+    assert res["data"]["id"] == 1
+    item = repo.get_item(db, 1)
+    assert item["category"] == "雨傘"
+    assert item["location"] == "圖書館"
+    assert item["status"] == "待認領"
 
+
+def test_claim_nonexistent_item_fails(sample_db):
+    res = service.claim(sample_db, 999, "王小明")
+    assert res["ok"] is False
+    assert "找不到" in res["message"]
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
