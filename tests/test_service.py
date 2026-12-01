@@ -49,3 +49,13 @@ def test_claim_exceeds_max_limit_fails(db):
     res = service.claim(db, MAX_CLAIMS_PER_PERSON + 1, "王小明")
     assert res["ok"] is False
     assert "上限" in res["message"]
+
+
+def test_report_found_description_over_50_chars_fails(db):
+    res = service.report_found(db, "雨傘", "圖書館", "藍" * 51)
+    assert res["ok"] is False
+
+
+def test_report_found_invalid_location_fails(db):
+    res = service.report_found(db, "雨傘", "月球", "測試用")
+    assert res["ok"] is False
