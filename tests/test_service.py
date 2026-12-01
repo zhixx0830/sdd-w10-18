@@ -5,6 +5,7 @@
 """
 import pytest
 import repository as repo
+from config import MAX_CLAIMS_PER_PERSON
 import service
 
 
@@ -38,3 +39,13 @@ def test_claim_nonexistent_item_fails(sample_db):
     assert "找不到" in res["message"]
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
+def test_claim_exceeds_max_limit_fails(db):
+    for i in range(MAX_CLAIMS_PER_PERSON + 1):
+        repo.add_item(db, "雨傘", "圖書館", f"測試傘 {i + 1}")
+
+    for item_id in range(1, MAX_CLAIMS_PER_PERSON + 1):
+        assert service.claim(db, item_id, "王小明")["ok"] is True
+
+    res = service.claim(db, MAX_CLAIMS_PER_PERSON + 1, "王小明")
+    assert res["ok"] is False
+    assert "上限" in res["message"]
