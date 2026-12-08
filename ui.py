@@ -13,6 +13,7 @@ HELP_TEXT = """**使用說明**
 - 找東西：有人撿到學生證嗎
 - 認領：我要認領 3 號（請同時填寫姓名）"""
 
+
 def build_demo(db_path, ask_fn):
     def on_submit(user_text, claimer):
         result = service.handle_message(db_path, user_text, claimer, ask_fn)

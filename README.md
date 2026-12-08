@@ -1,6 +1,7 @@
 # 校園失物招領系統｜W10 協作版本 0
 
 這是 W10 git 協作練習的起點（版本 0）。
+this is for the W13 version trial
 
 ## 常用指令
 | 要做的事 | 指令 |
