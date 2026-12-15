@@ -27,3 +27,8 @@ def test_claim(sample_db, item_id, claimer, expected_ok):
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
 def test_w12_count_waiting(sample_db): 
     assert service.count_waiting(sample_db) == 3
+
+def test_w14_report_message_has_office_hours(db):
+    result = service.report_found(db, "雨傘", "圖書館")
+    assert result["ok"] is True
+    assert "9:00" in result["message"]
