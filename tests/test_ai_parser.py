@@ -26,3 +26,10 @@ def test_parse_reply_fields(reply, user_text, field, expected):
 
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
+@pytest.mark.parametrize("text, expected", [ 
+    ("我要認領３號", "我要認領3號"), 
+    ("認領１２號", "認領12號"), 
+    ("沒有數字", "沒有數字"),])
+
+def test_w12_to_halfwidth_digits(text, expected): 
+    assert ai_parser.to_halfwidth_digits(text) == expected
